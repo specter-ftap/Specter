@@ -1,0 +1,13 @@
+Fonts bundled with this site (served from this site, no third-party requests):
+
+Inter (variable), v5.3.2 of @fontsource-variable/inter
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+Montserrat (variable), v5.3.1 of @fontsource-variable/montserrat
+Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat) Montserrat-Italic[wght].ttf: Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+Both are licensed under the SIL Open Font License 1.1: https://openfontlicense.org

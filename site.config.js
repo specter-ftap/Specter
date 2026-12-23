@@ -1,0 +1,1 @@
+window.SITE={name:"Specter",tier:"Free",version:"v2.12",game:"Fling Things and People",defaultTheme:"Default",hideCrude:!0,demoUser:{display:"Player",handle:"player",userId:"1"},account:{welcome:"Welcome to Specter!",status:"Not activated",license:"Not linked",plan:"Free"},plans:{freePrice:"",premiumPrice:""},links:{discord:"",get:""}};

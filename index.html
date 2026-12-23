@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specter for Fling Things and People</title>
+<meta name="description" content="Specter for Fling Things and People. Try the free menu in your browser, see what Premium adds, search every control and switch between 19 themes.">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23a78bfa'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M15%2010v1'%20/%3E%20%3Cpath%20d='M7.528%2020.472a1.6%201.6%200%200%201%202.277%200l1.057%201.056a1.6%201.6%200%200%200%202.276%200l1.057-1.056a1.6%201.6%200%200%201%202.277%200l1.114%201.114a1.4%201.4%200%200%200%202.414-1V10a8%208%200%200%200-16%200v10.586a1.4%201.4%200%200%200%202.414%201z'%20/%3E%20%3Cpath%20d='M9%2010v1'%20/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scene" aria-hidden="true"></div>
+
+<header class="site-top">
+  <div class="top-in">
+    <a class="hbrand" href="#top" aria-label="Specter, top of page">
+      <span class="logo" id="mark"><b class="dot"></b></span>
+      <span class="hname"><b id="brand">Specter</b><small id="tierline"></small></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#demo">Menu</a><a href="#plans">Free and Premium</a><a href="#features">Controls</a><a href="#systems">Highlights</a><a href="#themes">Themes</a><a href="#changelog">Updates</a>
+    </nav>
+    <span class="grow"></span>
+    <div class="rt">
+      <a class="btn" id="lnkDiscord" hidden target="_blank" rel="noopener noreferrer"></a>
+      <a class="btn primary" id="lnkGet" hidden target="_blank" rel="noopener noreferrer"></a>
+      <button class="btn" id="themeBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Change theme"><span class="tsw" id="themeSw"></span><span class="t2" id="themeName"></span><span data-i="chevron-down"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="pg" id="hero">
+    <div class="pg-in">
+      <div class="pg-t">
+        <h1 id="heroH"></h1>
+        <p class="lead" id="lead"></p>
+      </div>
+      <dl class="stats" id="stats"></dl>
+    </div>
+  </section>
+
+  <section class="demo" id="demo" aria-label="Interactive menu">
+    <div class="stage" id="stage">
+      <div class="wmrow"><div class="wm" id="wm" hidden aria-label="Watermark preview with demo values"></div></div>
+      <div class="fit" id="fit">
+        <section class="arena" id="menu" aria-label="Specter menu replica">
+          <div class="toasts" id="toasts" aria-live="polite"></div>
+          <div class="win" id="win" role="application" aria-label="Specter menu replica">
+            <div class="top2">
+              <div class="hdr">
+                <div class="brand"><span class="logo sm"><span data-i="ghost"></span><b class="dot"></b></span><div class="wordmark"><b>SPECTER</b><span id="hdrTier"></span></div></div>
+                <label class="search"><span data-i="search"></span><input id="q" type="search" placeholder="Search all tabs" autocomplete="off" aria-label="Search all tabs"><kbd>Ctrl K</kbd></label>
+                <button class="chipbtn" id="activeBtn" type="button" aria-haspopup="listbox" aria-expanded="false"><span data-i="zap"></span><span id="actN">0 active</span><span data-i="chevron-down"></span></button>
+                <div class="user"><span class="av"><span data-i="user-round"></span></span><div><b id="uName">Player</b><small id="uSub">Free &middot; 0m</small></div></div>
+                <span class="mv" aria-hidden="true"><span data-i="move"></span></span>
+              </div>
+              <div class="hline"></div>
+            </div>
+            <div class="tabs" id="tabs" role="tablist" aria-label="Menu tabs"></div>
+            <div class="body" id="body"></div>
+            <div class="foot" id="foot"></div>
+          </div>
+          <div class="reopen"><button class="btn primary" id="reopen" type="button">Show menu</button></div>
+        </section>
+      </div>
+      <div class="capbar" id="cap" aria-label="About the open tab">
+        <div class="capt">
+          <p class="no" id="capNo"></p>
+          <h2 id="capH"></h2>
+          <p class="sub" id="capP"></p>
+        </div>
+        <div class="pchips" id="pchips"></div>
+        <div class="rnav">
+          <button class="btn" id="prevTab" type="button"><span data-i="arrow-left"></span><span id="prevName">Previous</span></button>
+          <button class="btn" id="nextTab" type="button"><span id="nextName">Next</span><span data-i="arrow-right"></span></button>
+        </div>
+      </div>
+      <p class="hints" id="hints">Click a key chip, then press a key to rebind it. Buttons only show a notice here, they act in game. <kbd>RightShift</kbd> hides the menu, <kbd>Ctrl</kbd> <kbd>K</kbd> opens search.</p>
+    </div>
+  </section>
+
+  <div class="below">
+  <div class="wrap">
+    <section class="block" id="plans">
+      <div class="sechead">
+        <h2>Free and Premium</h2>
+        <p>The menu above is the free version. Premium adds the parts marked with a crown, and everything that is free stays free.</p>
+      </div>
+      <div class="plans" id="planGrid"></div>
+    </section>
+
+    <section class="block" id="features">
+      <div class="sechead">
+        <h2>Every free control, searchable</h2>
+        <p>Type a feature name, pick a tab, or filter by control type. Choose a result and the menu above opens on it. Premium parts are listed too, locked.</p>
+      </div>
+      <div class="fx-tools">
+        <label class="fx-search"><span data-i="search"></span><input id="fxq" type="search" placeholder="Try: anti kick, esp, loop, speed" autocomplete="off" aria-label="Search every control"></label>
+        <div class="fx-chips" id="fxTabs" role="group" aria-label="Filter by tab"></div>
+        <div class="fx-chips" id="fxTypes" role="group" aria-label="Filter by type"></div>
+      </div>
+      <p class="fx-count" id="fxCount" aria-live="polite"></p>
+      <ul class="fx-list" id="fxList"></ul>
+      <button class="btn more" id="fxMore" type="button" hidden>Show more</button>
+    </section>
+
+    <section class="block" id="systems">
+      <div class="sechead">
+        <h2 id="spotsH">The parts worth knowing</h2>
+        <p>What shapes how the script plays. Each one lives in the menu above.</p>
+      </div>
+      <div class="spots" id="spots"></div>
+    </section>
+
+    <section class="block" id="themes">
+      <div class="sechead">
+        <h2 id="themesH">Themes</h2>
+        <p>Each is a built-in theme of the script. Pick one and the menu and this page change together.</p>
+      </div>
+      <div class="themes" id="themeGrid"></div>
+    </section>
+
+    <section class="block" id="changelog">
+      <div class="sechead">
+        <h2>What changed</h2>
+        <p>The public release notes, as the Home tab lists them.</p>
+      </div>
+      <div class="rels" id="rels"></div>
+    </section>
+
+    <section class="block callout" id="cta" hidden>
+      <div class="callout-in">
+        <div><h2>Try it in your game</h2><p id="ctaP"></p></div>
+        <div class="callout-a"><a class="btn" id="ctaDiscord" hidden target="_blank" rel="noopener noreferrer"></a><a class="btn primary" id="ctaGet" hidden target="_blank" rel="noopener noreferrer"></a></div>
+      </div>
+    </section>
+
+    <footer class="foot2">
+      <p id="footMain"></p>
+      <p>The script is provided as is, without warranty of any kind. This page is not affiliated with Roblox Corporation or the creators of the game.</p>
+    </footer>
+  </div>
+  </div>
+</main>
+<div class="tip" id="tip" hidden></div>
+
+<script src="site.config.js"></script>
+<script src="data/icons.js"></script>
+<script src="data/menu.data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
